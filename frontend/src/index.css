@@ -1,27 +1,32 @@
-:root {
-  /* Tells the browser we handle both themes, so form controls and
-     scrollbars match too. Light values are the default below. */
-  color-scheme: light dark;
-
-  --bg: #ffffff;
-  --text: #1a1a1a;
-  --muted: #666666;
-  --line: #dddddd;
-  --error: #b00020;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #1a1a1a;
-    --text: #f2f2f2;
-    --muted: #aaaaaa;
-    --line: #3a3a3a;
-    --error: #ff6b6b;
-  }
-}
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-}
+:root { --bg: #fafafa; --panel: #fff; --line: #dcdce0; --text: #1c1c22; --muted: #66666f; --accent: #3b5bdb; --danger: #c92a2a; font-family: system-ui, sans-serif; color: var(--text); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); }
+main { max-width: 46rem; margin: 2rem auto; padding: 0 1rem; }
+h1 { margin: 0 0 1rem; }
+input, select, button { font: inherit; padding: 0.45rem 0.6rem; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.task-form, .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+.task-form input:first-child { flex: 1 1 14rem; }
+.filters input[type='search'] { flex: 1 1 8rem; }
+.segmented { display: flex; }
+.segmented button { border-radius: 0; margin-left: -1px; }
+.segmented button:first-child { border-radius: 6px 0 0 6px; margin-left: 0; }
+.segmented button:last-child { border-radius: 0 6px 6px 0; }
+.segmented button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: #fff; }
+ul { list-style: none; padding: 0; margin: 0; }
+.task { display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem 0.4rem; border-bottom: 1px solid var(--line); background: var(--panel); }
+.task label, .task .edit { flex: 1; overflow-wrap: anywhere; }
+.task label.done { text-decoration: line-through; color: var(--muted); }
+.badge { font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 999px; background: #e9ecef; }
+.badge.high { background: #ffe3e3; color: #a61e1e; }
+.badge.medium { background: #fff3bf; color: #7a5b00; }
+.badge.low { background: #d3f9d8; color: #1f6b2d; }
+.due { font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+.due.overdue { color: var(--danger); font-weight: 600; }
+.delete { color: var(--danger); }
+.error { color: var(--danger); }
+.empty { color: var(--muted); }
+.pager { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
