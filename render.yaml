@@ -1,0 +1,9 @@
+# Render Blueprint: one free web service built from the Dockerfile.
+# No database service: tasks live in a SQLite file on the service, so they reset
+# when the free service restarts. No secrets are needed.
+services:
+  - type: web
+    name: task-manager
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health

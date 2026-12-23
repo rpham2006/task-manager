@@ -4,6 +4,8 @@ A small full-stack task app: a FastAPI + PostgreSQL REST API and a React + TypeS
 
 ![CI](https://github.com/rpham2006/task-manager/actions/workflows/ci.yml/badge.svg)
 
+**Live demo:** coming soon. It runs on Render's free plan: the first visit after a quiet spell takes about a minute to wake up, and tasks reset when the service restarts (the demo uses a SQLite file; CI tests the same code on Postgres).
+
 ## What it shows
 
 - **REST API design:** separate create, update and output models; partial updates with `PATCH`; proper 404 and 422 answers with readable messages; filtering, case-insensitive search (with `%` and `_` treated as plain text), sorting and offset paging. Interactive docs at `/api/docs`.
