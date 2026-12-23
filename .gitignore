@@ -22,3 +22,8 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# --- Test coverage output (the tests themselves ARE committed so CI can run them) ---
+.coverage
+htmlcov/
+coverage/

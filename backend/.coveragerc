@@ -1,0 +1,7 @@
+[run]
+branch = True
+# migrations/ is measured too: tests run alembic in-process, so env.py and the
+# revision file really execute. Nothing is excluded.
+source =
+    app
+    migrations
